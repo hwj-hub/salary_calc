@@ -112,10 +112,31 @@ details[open]>summary::after{transform:rotate(-135deg) translate(-3px,-3px)}
 .rows li.pay{padding-top:2px}
 .cmp{margin-top:8px;background:var(--card2);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.6}
 .cmp b.up{color:var(--up)} .cmp b.down{color:var(--down)}
-.acts{display:flex;gap:8px;margin-top:12px}
-.acts button{flex:1;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:14.5px;font-weight:800}
-.acts button.main{background:var(--accent);border-color:var(--accent);color:#fff}
-@media (prefers-color-scheme:dark){.acts button.main{color:#0d1122}}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.acts button,.shb button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:15px;font-weight:800;padding:6px 8px}
+.acts svg,.shb svg{width:19px;height:19px;flex:0 0 auto}
+.acts button.main,.shb button.main{background:var(--accent);border-color:var(--accent);color:#fff}
+.acts button.talk,.shb button.talk{background:#fee500;border-color:#fee500;color:#191600}
+@media (prefers-color-scheme:dark){.acts button.main,.shb button.main{color:#0d1122}}
+.ianote{font-size:13px;color:var(--muted);line-height:1.6;margin:8px 2px 0}
+
+/* 저장 · 공유 창 */
+#sheet{border:0;padding:0;width:min(430px,calc(100vw - 24px));max-width:none;max-height:92vh;border-radius:20px;background:var(--card);color:var(--fg);box-shadow:0 30px 70px -20px rgba(5,10,40,.7)}
+#sheet::backdrop{background:rgba(9,13,36,.62)}
+.shin{position:relative;padding:20px 18px 18px}
+.shin h2{font-size:19px;margin:0 40px 6px 0;text-wrap:balance}
+.shin p{margin:0;font-size:14.5px;line-height:1.65;color:var(--muted)}
+.shin p b,.shin li b{color:var(--fg)}
+.shx{position:absolute;right:8px;top:8px;width:44px;height:44px;border:0;background:transparent;font-size:18px;color:var(--muted);border-radius:12px}
+#shImg{display:block;margin:14px auto 0;max-width:100%;max-height:44vh;border-radius:14px;border:1px solid var(--line)}
+.shin ol{margin:12px 0 0;padding:0;list-style:none;counter-reset:n;display:grid;gap:8px}
+.shin li{counter-increment:n;display:grid;grid-template-columns:26px 1fr;gap:9px;font-size:14.5px;line-height:1.6}
+.shin li::before{content:counter(n);width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:13px;font-weight:800;display:grid;place-items:center}
+@media (prefers-color-scheme:dark){.shin li::before{color:#fff}}
+.nw{white-space:nowrap}
+.shb{display:grid;gap:8px;margin-top:14px}
+.shin .shm{margin-top:10px;font-weight:700;color:var(--accent);min-height:0}
+.shin .shm:empty{display:none}
 .msg{background:var(--warnbg);color:var(--warn);border-radius:12px;padding:10px 12px;font-size:13.5px;font-weight:600;margin-top:12px;line-height:1.6}
 
 .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
@@ -229,7 +250,12 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px;line-
         <div id="msgs"></div>
       </div>
     </div>
-    <div class="acts"><button class="main" id="copy">결과 복사</button><button id="share" class="hide">공유</button><button id="reset">처음으로</button></div>
+    <div class="acts">
+      <button class="main" id="save" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></svg>이미지 저장</button>
+      <button class="talk" id="talk" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4c5 0 9 3 9 6.8s-4 6.8-9 6.8c-.7 0-1.4-.1-2-.2L6 20.4l.9-4C4.500 15.200 3 13.100 3 10.800 3 7 7 4 12 4z"/></svg>카카오톡 공유</button>
+      <button id="copy" type="button">결과 복사</button><button id="reset" type="button">처음으로</button>
+    </div>
+    <p class="ianote hide" id="iaNote"></p>
   </section>
 </div>
 </div>
@@ -262,7 +288,9 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px;line-
   <details class="q"><summary>2027년에 무엇이 바뀌나요?</summary>
     <p>국민연금 내 몫이 4.75%에서 <b>5%</b>로, 장기요양이 건강보험료의 13.14%에서 <b>13.90%</b>로 올라요. 건강보험은 3.595%로 그대로예요. 결과 아래에 2026년 12월보다 얼마나 줄어드는지 함께 보여 줘요.</p></details>
   <details class="q"><summary>넣은 연봉이 어디로 저장되나요?</summary>
-    <p>아니요. 계산은 모두 브라우저 안에서 끝나고, 넣은 값은 저장하지도 보내지도 않아요. 창을 닫으면 사라져요.</p></details>
+    <p>아니요. 계산은 모두 브라우저 안에서 끝나고, 넣은 값은 저장하지도 보내지도 않아요. 다만 <b>링크로 보내기</b>를 쓰거나 앱에서 크롬으로 옮겨 갈 때는 주소 끝(# 뒤)에 금액과 조건이 붙어요. 그 주소를 받은 사람은 같은 결과를 볼 수 있어요.</p></details>
+  <details class="q"><summary>네이버 · 카카오톡 앱에서 이미지 저장을 누르면 왜 크롬이 열리나요?</summary>
+    <p>앱 안에서 열린 화면은 파일 저장과 공유 창을 막아 두는 경우가 많아요. 그래서 넣은 금액을 그대로 들고 <b>크롬(아이폰은 사파리)</b>으로 옮긴 다음 이어서 실행해요. 아이폰 네이버 앱은 사파리를 바로 열 수 없어서 주소를 복사해 드려요.</p></details>
 </section>
 
 <section class="card">
@@ -284,6 +312,14 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px;line-
 </div>
 <button id="mini" tabindex="-1"><span>월 실수령액 <span aria-hidden="true">↓</span></span><b id="miniV"></b></button>
 <div id="toast" role="status"></div>
+<dialog id="sheet" aria-labelledby="shT"><div class="shin">
+  <button class="shx" id="shX" type="button" aria-label="닫기">✕</button>
+  <h2 id="shT"></h2><p id="shP"></p>
+  <img id="shImg" class="hide" alt="연봉 실수령액 결과 그림">
+  <ol id="shOl" class="hide"></ol>
+  <div class="shb" id="shB"></div>
+  <p class="shm" id="shM" role="status"></p>
+</div></dialog>
 
 <script>
 "use strict";
@@ -486,21 +522,185 @@ function summary(){
 let tt; const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 1900); };
 $('#copy').onclick = async () => {
   const s = summary(); if(!s) return toast('먼저 금액을 넣어 주세요');
-  try{ await navigator.clipboard.writeText(s); }
-  catch(e){ const a = document.createElement('textarea'); a.value = s; document.body.append(a); a.select(); document.execCommand('copy'); a.remove(); }
-  toast('결과를 복사했어요');
+  toast(await copyText(s) ? '결과를 복사했어요' : '복사하지 못했어요');
 };
-if(navigator.share){
-  $('#share').classList.remove('hide');
-  $('#share').onclick = () => { const s = summary(); if(s) navigator.share({title:'2027 연봉 실수령액', text:s}).catch(()=>{}); };
+/* ══ 이미지 저장 · 카카오톡 공유 ══
+   네이버 · 카카오톡 같은 앱 안 화면(WebView)은 내려받기와 공유 창이 막혀 있다.
+   → 앱 안에서 누르면 금액 · 조건 · 누른 기능을 주소의 # 뒤에 실어 크롬(기본 브라우저)으로 옮기고, 거기서 이어서 실행한다.
+     # 뒤는 서버로 전송되지 않는다. 아이폰은 사파리를 강제로 열 수 없어 주소 복사로 안내한다(카카오톡 · 라인은 자체 통로가 있다). */
+const UA = navigator.userAgent || '';
+const IA = {naver:/NAVER\(inapp/i.test(UA), kakao:/KAKAOTALK/i.test(UA), line:/\bLine\//i.test(UA),
+  ios:/iPhone|iPad|iPod/i.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1), android:/Android/i.test(UA)};
+IA.on = IA.naver || IA.kakao || IA.line || /Instagram|FBAN|FBAV|FB_IAB|DaumApps|everytimeApp|band\/|KAKAOSTORY/i.test(UA) || (IA.android && /;\s*wv\)/i.test(UA));
+IA.copyOnly = IA.ios && !IA.kakao && !IA.line;
+IA.chrome = IA.android && !IA.kakao && !IA.line;      // 크롬을 콕 집어 여는 건 intent:// 뿐, 카카오톡 · 라인은 기본 브라우저가 열린다
+IA.app = IA.naver ? (/NAVER\(inapp;\s*blog/i.test(UA) ? '네이버 블로그 앱' : '네이버 앱') : IA.kakao ? '카카오톡' : IA.line ? '라인' : '앱';
+IA.to = IA.copyOnly ? '사파리' : IA.chrome ? '크롬' : '브라우저';
+const PHONE = IA.ios || IA.android, SITE = 'https://hwj-hub.github.io/salary_calc/';
+const ACT = {img:'이미지 저장', talk:'카카오톡 공유'};
+
+function stateUrl(act){
+  const q = new URLSearchParams({m:S.mode, a:S.amt[S.mode], s:S.sev, f:S.free, p:S.fam, k:S.kid, r:S.ratio, e:S.ei===.01 ? 10 : 9});
+  if(act) q.set('do', act);
+  return (/^https?:$/.test(location.protocol) ? location.origin+location.pathname : SITE)+'#'+q;
 }
-$('#reset').onclick = () => { S = DEF(); $('#amt').value = won(S.amt.year); $('#free').value = won(S.free); render(); toast('처음 값으로 돌렸어요'); };
+function externalUrl(act){
+  const url = stateUrl(act);
+  if(IA.kakao) return 'kakaotalk://web/openExternal?url='+encodeURIComponent(url);
+  if(IA.line) return url.replace('#', '?openExternalBrowser=1#');
+  if(IA.android) return 'intent://'+url.replace(/^https?:\/\//, '')+'#Intent;scheme='+url.split(':')[0]+';package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(url)+';end';
+  return '';
+}
+function fromHash(){                 // 옮겨 온 주소 · 받은 링크에서 금액과 조건을 되살리고, 이어서 할 일을 돌려준다
+  const q = new URLSearchParams(location.hash.slice(1)), m = q.get('m');
+  if(!['year','month','net'].includes(m)) return '';
+  const n = (k, d, lo, hi) => /^\d{1,12}$/.test(q.get(k)||'') ? Math.min(hi, Math.max(lo, +q.get(k))) : d;
+  const range = S.range; S = DEF(); S.range = range; S.mode = m;
+  S.amt[m] = n('a', S.amt[m], 0, m==='year' ? MAXY : m==='month' ? Math.floor(MAXY/12) : 5e7);
+  S.sev = n('s',12,12,13); S.free = n('f',200000,0,1e7); S.fam = n('p',1,1,11); S.kid = Math.min(n('k',0,0,10), S.fam-1);
+  S.ratio = [80,100,120].includes(n('r',100,0,999)) ? n('r',100,0,999) : 100; S.ei = n('e',9,9,10)===10 ? .01 : .009;
+  if(S.ratio!==100 || S.ei!==.009) $('details.more').open = true;
+  $('#amt').value = S.amt[m] ? won(S.amt[m]) : ''; $('#free').value = won(S.free);
+  const act = q.get('do') || '';
+  if(act){ q.delete('do'); history.replaceState(null, '', location.pathname+'#'+q); }   // 새로 고쳐도 다시 실행하지 않게
+  return ACT[act] ? act : '';
+}
+
+/* 결과 그림 (1080×1350) — 그림 안에는 주소를 넣지 않는다 */
+function drawCard(){
+  const r = S.res, cv = document.createElement('canvas'), x = cv.getContext('2d'); cv.width = 1080; cv.height = 1350;
+  const F = '-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",Roboto,"Noto Sans KR",sans-serif';
+  const COL = {np:'#4263eb', hi:'#0ca678', care:'#74b816', ei:'#7950f2', it:'#f76707', lt:'#d6336c'};
+  const T = (t, px, py, size, wt, col, al, max) => {
+    x.textAlign = al||'left'; x.fillStyle = col; x.font = `${wt} ${size}px ${F}`;
+    while(max && size > 18 && x.measureText(t).width > max) x.font = `${wt} ${--size}px ${F}`;
+    x.fillText(t, px, py); return x.measureText(t).width;
+  };
+  const RR = (a, b, w, h, c) => { x.beginPath(); x.moveTo(a+c[0],b); x.arcTo(a+w,b,a+w,b+h,c[1]); x.arcTo(a+w,b+h,a,b+h,c[2]); x.arcTo(a,b+h,a,b,c[3]); x.arcTo(a,b,a+w,b,c[0]); x.closePath(); };
+  let g = x.createLinearGradient(0,0,1080,1350); g.addColorStop(0,'#e3e9ff'); g.addColorStop(1,'#f6f1e2'); x.fillStyle = g; x.fillRect(0,0,1080,1350);
+  T('2027 연봉 실수령액', 540, 98, 44, 900, '#151b3a', 'center');
+  const L = 80, WD = 920, TOP = 138, BOT = 1232;
+  /* 명세서 : 아래쪽은 톱니 */
+  x.save(); x.shadowColor = 'rgba(20,28,70,.28)'; x.shadowBlur = 46; x.shadowOffsetY = 20; x.fillStyle = '#fff';
+  x.beginPath(); x.moveTo(L, TOP+40); x.arcTo(L,TOP,L+WD,TOP,40); x.arcTo(L+WD,TOP,L+WD,BOT,40); x.lineTo(L+WD, BOT);
+  for(let i=0;i<23;i++){ x.lineTo(L+WD-i*40-20, BOT-20); x.lineTo(L+WD-(i+1)*40, BOT); } x.closePath(); x.fill(); x.restore();
+  g = x.createLinearGradient(L,TOP,L+WD,TOP+300); g.addColorStop(0,'#1b2559'); g.addColorStop(1,'#2b3a8c'); x.fillStyle = g; RR(L,TOP,WD,296,[40,40,0,0]); x.fill();
+  T('월 실수령액', L+48, TOP+70, 34, 700, '#c9d2ff'); T('2027년 1월 기준', L+WD-48, TOP+70, 30, 700, '#c9d2ff', 'right');
+  const nw = T(won(r.net), L+46, TOP+184, 104, 900, '#ffd43b', 'left', 730); T('원', L+46+nw+10, TOP+182, 50, 900, '#ffd43b');
+  T((S.mode==='month' ? '세전 월급 '+kor(r.month) : (S.mode==='net' ? '필요한 연봉 약 ' : '연봉 ')+kor(S.year)+(S.sev===13 ? ' (퇴직금 포함)' : ''))+' · 세전의 '+(r.net/r.month*100).toFixed(1)+'%',
+    L+48, TOP+250, 34, 700, '#eef1ff', 'left', WD-96);
+  /* 막대 */
+  let bx = L+48; const by = TOP+330, bw = WD-96; x.save(); RR(bx,by,bw,34,[12,12,12,12]); x.clip();
+  [['net','#ffd43b'],...PARTS.map(p => [p[0],COL[p[0]]])].forEach(([k,c]) => { const w = r[k]/r.month*bw; x.fillStyle = c; x.fillRect(bx,by,Math.max(0,w-(w>6?3:0)),34); bx += w; }); x.restore();
+  /* 항목 */
+  let y = TOP+436; const row = (n, v, c, big) => {
+    if(c){ x.fillStyle = c; RR(L+48,y-25,26,26,[7,7,7,7]); x.fill(); }
+    T(n, L+(c?92:48), y, big?38:35, big?900:700, '#151b3a'); T(v, L+WD-48, y, big?40:36, 800, '#151b3a', 'right'); y += 66;
+  };
+  const line = (c, w, d) => { x.strokeStyle = c; x.lineWidth = w; x.setLineDash(d||[]); x.beginPath(); x.moveTo(L+48,y-46); x.lineTo(L+WD-48,y-46); x.stroke(); x.setLineDash([]); };
+  row('세전 월급', won(r.month));
+  PARTS.forEach(([k,n]) => { line('#dfe4f3',2,[7,7]); row(n, (r[k]?'-':'')+won(r[k]), COL[k]); });
+  line('#151b3a',4); y += 4; row('빠지는 돈 합계', '-'+won(r.total), '', true);
+  x.fillStyle = '#f1f4fc'; RR(L+48,y-34,WD-96,70,[16,16,16,16]); x.fill();
+  T(`부양가족 ${S.fam}명${S.kid?` · 자녀 ${S.kid}명`:''} · 비과세 ${r.free?kor(r.free):'없음'}${S.ratio!==100?` · 소득세 ${S.ratio}%`:''}${S.ei===.01?' · 고용보험 1.0%':''}`, 540, y+12, 29, 700, '#4a5379', 'center', WD-140);
+  T('연봉 실수령액 계산기 · 설치 없이 무료 · 참고용 계산', 540, 1300, 29, 700, '#5f688a', 'center', 960);
+  return cv;
+}
+async function cardFile(){
+  const b = await new Promise((ok, no) => drawCard().toBlob(v => v ? ok(v) : no(new Error('toBlob')), 'image/png'));
+  const base = S.mode==='month' ? '월급_'+kor(S.res.month) : '연봉_'+kor(S.year);
+  return new File([b], base.replace(/[ ,]/g,'')+'_실수령액.png', {type:'image/png'});
+}
+function download(file){
+  const u = URL.createObjectURL(file), a = document.createElement('a');
+  a.href = u; a.download = file.name; a.rel = 'noopener'; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000);
+}
+async function copyText(t){
+  try{ await navigator.clipboard.writeText(t); return true; }
+  catch(e){
+    const box = $('#sheet').open ? $('#sheet') : document.body, a = document.createElement('textarea');   // 창이 떠 있으면 창 안에서만 선택된다
+    a.value = t; a.setAttribute('readonly',''); a.style.cssText = 'position:fixed;left:-9999px;top:0'; box.append(a); a.select(); a.setSelectionRange(0, t.length);
+    let ok = false; try{ ok = document.execCommand('copy'); }catch(e2){} a.remove(); return ok;
+  }
+}
+const canFiles = f => { try{ return !!navigator.canShare && navigator.canShare({files:[f]}); }catch(e){ return false; } };
+
+let imgUrl = '';
+function sheet({title, desc, file, steps, btns}){
+  $('#shT').textContent = title; $('#shP').innerHTML = desc||''; $('#shM').textContent = '';
+  if(imgUrl){ URL.revokeObjectURL(imgUrl); imgUrl = ''; }
+  $('#shImg').classList.toggle('hide', !file); if(file) $('#shImg').src = imgUrl = URL.createObjectURL(file); else $('#shImg').removeAttribute('src');
+  $('#shOl').classList.toggle('hide', !steps); $('#shOl').innerHTML = (steps||[]).map(t => `<li><span>${t}</span></li>`).join('');
+  $('#shB').replaceChildren(...btns.map(([t, c, f]) => { const b = document.createElement('button'); b.type = 'button'; b.className = c; b.textContent = t; b.onclick = f; return b; }));
+  const d = $('#sheet'); if(!d.open){ d.showModal ? d.showModal() : d.setAttribute('open',''); } d.scrollTop = 0;
+}
+const say = t => $('#shM').textContent = t;
+async function shareIt(data, done){
+  try{ await navigator.share(data); say(done); }
+  catch(e){ if(e && e.name==='AbortError') say('보내기를 취소했어요.'); else return false; }
+  return true;
+}
+/* 앱 안 → 크롬 · 사파리로 */
+const goOutGuide = k => goOut(k, true);
+function goOut(act, stay){
+  const u = externalUrl(act), to = IA.to;
+  const copy = async () => say(await copyText(stateUrl(act)) ? '주소를 복사했어요. 사파리 주소창에 붙여 넣으세요.' : '복사하지 못했어요. 화면의 메뉴에서 「다른 브라우저로 열기」를 눌러 주세요.');
+  const go = () => { if(u) location.href = u; else copy(); };
+  sheet({title:`${to}에서 ${ACT[act]}을 이어서 해요`.replace('공유을','공유를'),
+    desc:`${IA.app} 안에서는 막혀 있는 기능이에요. 넣은 금액과 조건은 <b>그대로 옮겨져요.</b>`,
+    steps: IA.copyOnly ? [stay ? '아래 단추로 주소를 <b>복사</b>하고 <b>사파리</b>를 여세요.' : '주소를 <b>복사</b>해 두었어요. <b>사파리</b>를 여세요.', `주소창에 붙여 넣으면 <b>${ACT[act]}</b> 화면이 바로 떠요.`]
+      : [`<b>${to}</b>${to==='크롬'?'이':'가'} 열리면 <b>${ACT[act]}</b> 화면이 바로 떠요.`, `열리지 않으면 아래 단추를 누르거나, 화면 메뉴에서 <span class="nw">「다른 브라우저로 열기」를</span> 고르세요.`],
+    btns:[[IA.copyOnly ? (stay ? '주소 복사' : '주소 다시 복사') : `${to}${to==='크롬'?'으로':'로'} 열기`, 'main', go], ['그냥 여기서 볼게요', '', () => $('#sheet').close()]]});
+  if(!stay) go();
+}
+async function saveImage(){
+  const f = await cardFile(), phone = IA.ios && canFiles(f);
+  const again = () => { download(f); say('저장했어요. 내려받은 파일에서 확인하세요.'); };
+  if(phone) return sheet({title:'결과 이미지를 저장해요', desc:'아래 단추를 누르고 <b>「이미지 저장」</b>을 고르면 사진 앱에 들어가요.', file:f,
+    btns:[['사진 앱에 저장', 'main', async () => { if(!await shareIt({files:[f]}, '공유 창을 닫았어요. 사진 앱에서 확인하세요.')) again(); }], ['파일로 저장', '', again]]});
+  download(f);
+  sheet({title:'이미지를 저장했어요',
+    desc: IA.android ? '내려받은 파일이나 갤러리의 <b>Download</b> 앨범에 있어요. 안 보이면 아래 단추를 눌러 주세요.' : '브라우저의 <b>다운로드</b> 폴더에 있어요.', file:f,
+    btns:[['이미지 다시 저장', 'main', again], ['카카오톡 공유', 'talk', () => openTalk()]]});
+}
+async function openTalk(moved){
+  const f = await cardFile(), url = stateUrl(), files = PHONE && canFiles(f), link = PHONE && !!navigator.share;
+  const copyImg = async () => {
+    try{ await navigator.clipboard.write([new ClipboardItem({'image/png':f})]); say('그림을 복사했어요. 카카오톡 대화창에 붙여 넣으세요(Ctrl+V).'); }
+    catch(e){ download(f); say('복사가 막혀 있어 그림을 저장했어요. 카카오톡에서 사진으로 보내세요.'); }
+  };
+  const copyLink = async () => say(await copyText(url) ? '링크를 복사했어요. 카카오톡 대화창에 붙여 넣으세요.' : '복사하지 못했어요. 주소창의 주소를 복사해 주세요.');
+  sheet({title: moved ? '이제 카카오톡으로 보내세요' : '카카오톡으로 보내기',
+    desc: (files||link ? '공유 창이 뜨면 <b>카카오톡</b>을 고르세요. ' : 'PC에서는 복사한 뒤 카카오톡 대화창에 붙여 넣으면 돼요. ')+'그림과 링크에는 <b>넣은 금액과 조건</b>이 들어 있어요.', file:f,
+    btns:[[files ? '그림으로 보내기' : '그림 복사하기', 'talk', async () => { if(!files) return copyImg(); if(!await shareIt({files:[f]}, '공유 창으로 넘겼어요.')){ download(f); say('공유 창을 열 수 없어 그림을 저장했어요. 카카오톡에서 사진으로 보내세요.'); } }],
+      [link ? '링크로 보내기' : '링크 복사하기', '', async () => { if(!link || !await shareIt({url}, '공유 창으로 넘겼어요.')) copyLink(); }]]});
+}
+const RUN = {img:saveImage, talk:openTalk};
+function act(k, moved){
+  if(!S.res || !S.res.month || !S.amt[S.mode]) return toast('먼저 금액을 넣어 주세요');
+  if(IA.on) return goOut(k);
+  RUN[k](moved).catch(() => toast('그림을 만들지 못했어요. 다시 눌러 주세요'));
+}
+$('#save').onclick = () => act('img'); $('#talk').onclick = () => act('talk');
+$('#shX').onclick = () => $('#sheet').close();
+$('#sheet').addEventListener('click', e => { if(e.target===$('#sheet')) $('#sheet').close(); });
+if(IA.on){
+  $('#iaNote').classList.remove('hide');
+  $('#iaNote').textContent = IA.copyOnly ? `${IA.app}에서는 저장과 공유가 막혀 있어요. 누르면 주소를 복사해 드려요. 사파리에 붙여 넣으면 이어져요.`
+    : `${IA.app}에서는 저장과 공유가 막혀 있어요. 누르면 넣은 금액 그대로 ${IA.to}${IA.to==='크롬'?'으로':'로'} 옮겨서 실행해요.`;
+}
+$('#reset').onclick = () => { if(location.hash) history.replaceState(null, '', location.pathname); S = DEF(); $('#amt').value = won(S.amt.year); $('#free').value = won(S.free); render(); toast('처음 값으로 돌렸어요'); };
 $('#mini').onclick = () => $('.slip').scrollIntoView({behavior:'smooth', block:'start'});
 new IntersectionObserver(([e]) => {
   const below = !e.isIntersecting && e.boundingClientRect.top > 0;
   $('#mini').classList.toggle('show', below); $('#mini').tabIndex = below ? 0 : -1;
 }, {threshold:0, rootMargin:'0px 0px -90px 0px'}).observe($('.slip .top'));
-render();
+function start(){
+  const k = fromHash(); render(); if(!k) return;
+  if(IA.on) goOutGuide(k); else act(k, true);
+}
+addEventListener('hashchange', start);
+start();
 </script>
 </body>
 </html>
